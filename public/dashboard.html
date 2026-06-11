@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Media Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar" id="navbar"></div>
+    <div class="container">
+        <h2>Schedule Media</h2>
+        <div id="schedule-error" class="error"></div>
+        <div id="schedule-success" class="success"></div>
+        <div class="form-group">
+            <label for="recipient">Recipient Email</label>
+            <input type="email" id="recipient" required>
+        </div>
+        <div class="form-group">
+            <label for="item-type">Item Type</label>
+            <select id="item-type" onchange="toggleInputFields()">
+                <option value="message">Message</option>
+                <option value="photo">Photo</option>
+                <option value="video">Video</option>
+            </select>
+        </div>
+        <div class="form-group" id="message-group">
+            <label for="message-content">Message</label>
+            <textarea id="message-content"></textarea>
+        </div>
+        <div class="form-group" id="file-group" style="display: none;">
+            <label for="media-file">Upload Photo/Video</label>
+            <input type="file" id="media-file" accept="image/jpeg,image/png,video/mp4,video/quicktime">
+            <img id="photo-preview" class="media-preview">
+            <video id="video-preview" class="media-preview" controls></video>
+        </div>
+        <div class="form-group">
+            <label for="send-time">Send Time</label>
+            <input type="datetime-local" id="send-time" required>
+        </div>
+        <button onclick="scheduleItem()">Schedule</button>
+    </div>
+    <script src="scripts.js"></script>
+    <script>
+        updateNavbar();
+        if (!currentUser) window.location.href = 'login.html';
+        toggleInputFields();
+    </script>
+</body>
+</html>
